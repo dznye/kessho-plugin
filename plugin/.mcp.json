@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "kessho": { "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/mcp/kessho-mcp.mjs"] }
+  }
+}

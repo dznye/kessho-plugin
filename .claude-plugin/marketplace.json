@@ -1,0 +1,8 @@
+{
+  "name": "kessho",
+  "owner": { "name": "DZNYE" },
+  "metadata": { "description": "Kessho Studio: make films together with AI." },
+  "plugins": [
+    { "name": "kessho", "source": "./plugin", "description": "Make and fix animated films in Kessho Studio together with Claude.", "category": "design" }
+  ]
+}

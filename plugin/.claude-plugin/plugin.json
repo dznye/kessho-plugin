@@ -1,0 +1,8 @@
+{
+  "name": "kessho",
+  "version": "1.0.0",
+  "description": "Make and fix animated films in Kessho Studio together with Claude.",
+  "author": { "name": "DZNYE" },
+  "homepage": "https://dznye.com/kessho-studio",
+  "keywords": ["animation", "film", "video", "3d", "2d", "characters"]
+}
