@@ -4,7 +4,7 @@
 // screenshot, export…). No dependencies: JSON-RPC 2.0 over stdio, forwarding to the app's local bridge
 // (127.0.0.1, token from bridge.json in the app's user-data folder).
 //
-//   (the Kessho plugin for Claude Code registers this by itself)
+//   claude mcp add kessho -- node /path/to/kessho-studio/mcp/kessho-mcp.mjs
 //
 // Env: KESSHO_BRIDGE_FILE = path to bridge.json (default: the Kessho Studio user-data folder).
 import fs from 'node:fs';
@@ -12,7 +12,7 @@ import os from 'node:os';
 import path from 'node:path';
 import readline from 'node:readline';
 
-const VERSION = '0.18.0';
+const VERSION = '0.10.0';
 function bridgeFile() {
   if (process.env.KESSHO_BRIDGE_FILE) return process.env.KESSHO_BRIDGE_FILE;
   const home = os.homedir(); const name = 'Kessho Studio';
@@ -31,7 +31,7 @@ const fail = (id, code, message) => out({ jsonrpc: '2.0', id, error: { code, mes
 
 async function handle(m) {
   const { id, method, params } = m;
-  if (method === 'initialize') return reply(id, { protocolVersion: (params && params.protocolVersion) || '2025-06-18', capabilities: { tools: { listChanged: false } }, serverInfo: { name: 'kessho-studio', version: VERSION }, instructions: 'Build and edit 3D scenes in the open Kessho Studio app (faceted triangle style, metres, y up). Start with workspace (notes, your own saved tools, ready-made characters); bundle calls with do_steps; check your work with screenshot. For detailed or realistic characters and films use clay: clay_guide, clay_make, film_light, film_camera, film_look, film_movie; for shorts and reels film_reel makes the whole moving camera. The person may change the same clay and leave notes: read them with clay_get.' });
+  if (method === 'initialize') return reply(id, { protocolVersion: (params && params.protocolVersion) || '2025-06-18', capabilities: { tools: { listChanged: false } }, serverInfo: { name: 'kessho-studio', version: VERSION }, instructions: 'Kmap: build and edit 2D vector films and 3D scenes in Kessho Studio (metres, y up). Prefer `kessho brief` + `kessho patch` on the film folder for ultra-fast, low-token edits. Over MCP: check open Kmap marks with film_marks (do: "list") first, batch surgical part edits with film_patch (keeps animation intact and respects locked objects), and resolve marks with film_marks (do: "resolve"). For vertical TikTok shorts use format "9:16" / tiktok_pop with words: "tiktok" and film_title looks "badge" / "cut".' });
   if (method === 'notifications/initialized' || method?.startsWith('notifications/')) return;
   if (method === 'ping') return reply(id, {});
   if (method === 'tools/list') { try { const tools = await req('GET', '/tools'); return reply(id, { tools: tools.map((t) => ({ name: t.name, description: t.description, inputSchema: t.input_schema })) }); } catch (e) { return reply(id, { tools: [{ name: 'get_scene', description: 'Kessho Studio is not running: ' + e.message, inputSchema: { type: 'object', properties: {} } }] }); } }
