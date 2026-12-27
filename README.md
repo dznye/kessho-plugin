@@ -7,4 +7,4 @@ Make and fix animated films in [Kessho Studio](https://dznye.com/kessho-studio) 
 /plugin install kessho@kessho
 ```
 
-You need Kessho Studio for Windows. The MCP server also needs [Node.js](https://nodejs.org); the `kessho` command inside the app does not.
+You need Kessho Studio for Windows or Mac. The MCP server also needs [Node.js](https://nodejs.org); the `kessho` command inside the app does not.
