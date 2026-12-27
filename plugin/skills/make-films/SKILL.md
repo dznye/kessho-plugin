@@ -5,12 +5,12 @@ description: Make, change, check and render animated films in Kessho Studio. Use
 
 # Films with Kessho Studio
 
-Kessho Studio is a Windows app. A film is a folder of small readable files that you and the person change together.
+Kessho Studio is an app for Windows and Mac. A film is a folder of small readable files that you and the person change together.
 
 ## Two ways in
 
 1. **The `kessho` command** (works with the app closed, short text answers). Prefer this.
-   It is `kessho.cmd`, next to `Kessho Studio.exe`. If you do not know where that is, ask the person. No Node install is needed for it.
+   It is `kessho.cmd`, next to `Kessho Studio.exe`. If you do not know where that is, ask the person. No Node install is needed for it. On a Mac, use the MCP tools instead.
 2. **The `kessho` MCP tools** (drive the app that is open). Needs Node.js, and the app must be open when the session starts; reconnect the server if only one tool shows.
 
 Without the app there is nothing to run: say so. Do not pretend a film was made.
